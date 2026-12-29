@@ -28,8 +28,8 @@ describe("Release Workflow and Security Guard Tests", () => {
   test("release-please.yml uses the pinned google-github-actions/auth SHA", () => {
     assert.match(
       workflowContent,
-      /google-github-actions\/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093\s+#\s*v3/,
-      "Must use immutable commit SHA 7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 for google-github-actions/auth"
+      /google-github-actions\/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77\s+#\s*v3/,
+      "Must use immutable commit SHA 9f7340860df7cdfaba9f643d21e26ff0024a5e77 for google-github-actions/auth"
     );
   });
 
@@ -205,7 +205,7 @@ describe("Release Workflow and Security Guard Tests", () => {
     assert.match(smokeContent, /contents:\s*read/, "Smoke test workflow must have contents: read");
     assert.match(
       smokeContent,
-      /google-github-actions\/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093\s+#\s*v3/,
+      /google-github-actions\/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77\s+#\s*v3/,
       "Smoke test workflow must use pinned auth action"
     );
     assert.ok(smokeContent.includes("vars.GCP_WORKLOAD_IDENTITY_PROVIDER"));
